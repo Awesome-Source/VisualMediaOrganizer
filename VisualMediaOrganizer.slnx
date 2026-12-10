@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Apollo.Sqlite/Apollo.Sqlite.csproj" />
+  <Project Path="Apollo/Apollo.Core.csproj" />
+  <Project Path="VisualMediaOrganizer/VisualMediaOrganizer.csproj" />
+  <Project Path="VisualMediaOrganizer.Tests/VisualMediaOrganizer.Tests.csproj" />
+</Solution>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections – VisualMediaOrganizer</title>
+  <script src="js/shell/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/pages/collections.js"></script>
+</head>
+<body>
+  <header id="app-header" class="app-header"></header>
+  <main class="page">
+    <h1>Collections</h1>
+    <form id="create-form" class="card inline-form">
+      <h2>New collection</h2>
+      <div class="form-row">
+        <label class="field field-narrow" for="create-year"><span>Year</span>
+          <input class="input" id="create-year" type="number" min="1900" max="2100" required>
+        </label>
+        <label class="field" for="create-name"><span>Name</span>
+          <input class="input" id="create-name" type="text" required maxlength="100" aria-describedby="create-error">
+        </label>
+        <button class="button primary" type="submit">Create</button>
+      </div>
+      <p id="create-error" class="field-error" role="alert"></p>
+    </form>
+    <p id="guard-reason" class="guard-reason"></p>
+    <div id="collections"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+### Sample requests for manual testing (VS / VS Code REST client). Writes need Content-Type: application/json.
+@base = http://localhost:5264/api
+
+### Settings (read-only) and ffmpeg test
+GET {{base}}/settings
+
+###
+POST {{base}}/settings/test-ffmpeg
+Content-Type: application/json
+
+{}
+
+### Start a prestructured scan
+POST {{base}}/imports/scan
+Content-Type: application/json
+
+{ "rootPath": "D:\\ImportTest", "prestructured": true }
+
+### Pending import, review grid, collections tree, warnings
+GET {{base}}/imports/pending
+
+###
+GET {{base}}/imports/pending/items?sort=name&pageSize=50
+
+###
+GET {{base}}/imports/pending/items?decision=undecided
+
+###
+GET {{base}}/imports/pending/items?needsDecision=true
+
+### Which of these staged items still match the filter (used by the grid after actions)
+POST {{base}}/imports/pending/items/lookup?decision=undecided
+Content-Type: application/json
+
+{ "ids": [26, 27, 28] }
+
+###
+GET {{base}}/imports/pending/items/27/neighbors?needsDecision=true
+
+###
+GET {{base}}/imports/pending/collections
+
+###
+GET {{base}}/imports/pending/warnings
+
+### Decisions (replace the ids)
+POST {{base}}/imports/pending/actions/mark-irrelevant
+Content-Type: application/json
+
+{ "ids": [26] }
+
+###
+POST {{base}}/imports/pending/actions/assign-collection
+Content-Type: application/json
+
+{ "ids": [27], "newCollectionName": "Videos" }
+
+### Complete or cancel
+POST {{base}}/imports/pending/complete
+Content-Type: application/json
+
+{}
+
+###
+DELETE {{base}}/imports/pending
+Content-Type: application/json
+
+{}
+
+### Job history, one job, job progress (SSE)
+GET {{base}}/imports/jobs
+
+###
+GET {{base}}/imports/jobs/1/events
+
+### Library grid, detail, neighbors
+GET {{base}}/media?year=2023&labeled=false&sort=timestamp&dir=desc
+
+###
+GET {{base}}/media/1
+
+###
+GET {{base}}/media/1/neighbors?labeled=false
+
+### Which of these library items still match the filter (used by the grid after actions)
+POST {{base}}/media/lookup?labeled=false
+Content-Type: application/json
+
+{ "ids": [1, 2, 3] }
+
+### Library actions
+POST {{base}}/media/actions/labels
+Content-Type: application/json
+
+{ "ids": [1, 2, 3], "add": ["Beach"] }
+
+###
+POST {{base}}/media/actions/location
+Content-Type: application/json
+
+{ "ids": [1, 2, 3], "unknown": true }
+
+###
+POST {{base}}/media/actions/people
+Content-Type: application/json
+
+{ "ids": [1, 2, 3], "none": true }
+
+###
+POST {{base}}/media/actions/mark-irrelevant
+Content-Type: application/json
+
+{ "ids": [3] }
+
+### Dashboard data
+GET {{base}}/years
+
+###
+GET {{base}}/stats
+
+### Collections: list, rename, create (conflict)
+GET {{base}}/collections?year=2023
+
+###
+PUT {{base}}/collections/1
+Content-Type: application/json
+
+{ "name": "Italy 2023" }
+
+###
+POST {{base}}/collections
+Content-Type: application/json
+
+{ "year": 2023, "name": "italy 2023" }
+
+### Tags
+GET {{base}}/labels/recent
+
+###
+GET {{base}}/labels/autocomplete?q=bea
+
+###
+GET {{base}}/labels/1
+
+### Background jobs and store queue (SSE)
+GET {{base}}/jobs
+
+###
+GET {{base}}/jobs/events
+
+### Maintenance
+POST {{base}}/maintenance/verify-store
+Content-Type: application/json
+
+{}
+
+###
+POST {{base}}/maintenance/backup-db
+Content-Type: application/json
+
+{}
+
+### Content-type filter: expect 415
+POST {{base}}/maintenance/backup-db
+Content-Type: text/plain
+
+{}

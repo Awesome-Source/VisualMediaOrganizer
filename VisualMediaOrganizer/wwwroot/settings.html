@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings – VisualMediaOrganizer</title>
+  <script src="js/shell/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/pages/settings.js"></script>
+</head>
+<body>
+  <header id="app-header" class="app-header"></header>
+  <main class="page">
+    <h1>Settings</h1>
+    <section class="card">
+      <h2>Media store</h2>
+      <div id="paths"></div>
+    </section>
+    <section class="card">
+      <h2>ffmpeg</h2>
+      <div id="ffmpeg"></div>
+    </section>
+    <section class="card">
+      <h2>Maintenance</h2>
+      <div class="button-row">
+        <button id="verify-store" class="button" type="button">Verify store</button>
+        <button id="backup-db" class="button" type="button">Back up database</button>
+        <button id="rebuild-thumbnails" class="button" type="button">Rebuild thumbnails</button>
+        <button id="empty-trash" class="button danger" type="button">Empty trash</button>
+      </div>
+      <p id="maintenance-reason" class="guard-reason"></p>
+      <div id="verify-progress"></div>
+    </section>
+    <section class="card">
+      <h2>Supported file types</h2>
+      <div id="file-types"></div>
+    </section>
+  </main>
+</body>
+</html>

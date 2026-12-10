@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library – VisualMediaOrganizer</title>
+  <script src="js/shell/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/pages/library/library-page.js"></script>
+</head>
+<body class="full-height">
+  <header id="app-header" class="app-header"></header>
+  <main class="page page-wide">
+    <div class="page-title-row">
+      <h1>Library</h1>
+      <div class="drawer-toggles">
+        <button class="button button-small" type="button" data-drawer="sidebar" aria-expanded="false" aria-controls="library-sidebar">Years &amp; collections</button>
+        <button class="button button-small" type="button" data-drawer="actions" aria-expanded="false" aria-controls="library-actions">Actions</button>
+      </div>
+    </div>
+    <div id="library-layout" class="work-layout library-layout">
+      <aside id="library-sidebar" class="side-panel tree-panel" aria-label="Years and collections"></aside>
+      <div class="work-main">
+        <div id="library-filters"></div>
+        <div id="library-grid" class="grid-host"></div>
+      </div>
+      <aside id="library-actions" class="side-panel action-side" aria-label="Actions for the selection"></aside>
+    </div>
+  </main>
+</body>
+</html>

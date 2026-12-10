@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – VisualMediaOrganizer</title>
+  <script src="js/shell/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/pages/dashboard.js"></script>
+</head>
+<body>
+  <header id="app-header" class="app-header"></header>
+  <main class="page">
+    <h1>Dashboard</h1>
+    <div id="pending-banner" class="banner" hidden></div>
+    <section class="card" aria-label="Global progress">
+      <div id="global-stats" class="stats-row"></div>
+    </section>
+    <h2>Years</h2>
+    <div id="year-cards" class="card-grid"></div>
+    <section id="last-import" class="card"></section>
+  </main>
+</body>
+</html>
